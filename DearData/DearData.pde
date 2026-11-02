@@ -60,16 +60,37 @@ void draw() {
   fill(40);
   text("Total observations: " + observations.size(),
        width / 2, 115);
+       
+  fill(50);
+  textAlign(LEFT, CENTER);
+  textSize(15);
+
+  text("MORNING", 40, 220);
+  text("AFTERNOON", 40, 370);
+  text("EVENING", 40, 520);
+  text("NIGHT", 40, 670);
+
+  textAlign(CENTER);
 
   // Display every phone usage object
+  int[] positions = {0, 0, 0, 0};
+
+  String[] times = {
+    "Morning",
+    "Afternoon",
+    "Evening",
+    "Night"
+  };
+
   for (int i = 0; i < observations.size(); i++) {
     PhoneUsage usage = observations.get(i);
+    
+    int row = timeRow(usage.timeOfDay);
 
-    int column = i % 10;
-    int row = i / 10;
+    float x = 200 + positions[row] * 75;
+    float y = 220 + row * 150;
 
-    float x = 90 + column * 88;
-    float y = 170 + row * 48;
+    positions[row]++;
 
     color dotColour = categoryColour(usage.category);
 
@@ -79,6 +100,24 @@ void draw() {
   // Display the category legend
   drawLegend();
 
+}
+
+int timeRow(String time) {
+
+  if (time.equals("Morning")) {
+    return 0;
+  }
+  else if (time.equals("Afternoon")) {
+    return 1;
+  }
+  else if (time.equals("Evening")) {
+    return 2;
+  }
+  else if (time.equals("Night")) {
+    return 3;
+  }
+
+  return 0;
 }
 
 
