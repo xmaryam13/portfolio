@@ -63,12 +63,17 @@ void draw() {
 
   // Display every phone usage object
   for (int i = 0; i < observations.size(); i++) {
-
     PhoneUsage usage = observations.get(i);
+
+    int column = i % 10;
+    int row = i / 10;
+
+    float x = 90 + column * 88;
+    float y = 170 + row * 48;
 
     color dotColour = categoryColour(usage.category);
 
-    usage.display(i, dotColour);
+    usage.display(x, y, dotColour);
   }
 
   // Display the category legend

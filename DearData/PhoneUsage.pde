@@ -17,16 +17,13 @@ class PhoneUsage {
   }
   
   // display app sessions as a circle 
-  void display(int index, color dotColour) {
-    
-    int column = index % 10;
-    int row = index / 10;
-    
-    float x = 90 + column * 88;
-    float y = 170 + row * 48;
-    
-    float circleSize = map(duration, 1, 60, 12, 38);
-    
+  void display(float x, float y, color dotColour) {
+    float circleSize = map(
+      constrain(duration, 1, 128),
+      1, 128,
+      12, 40
+    );
+
     fill(dotColour);
     noStroke();
     ellipse(x, y, circleSize, circleSize);
