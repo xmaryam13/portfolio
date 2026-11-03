@@ -1,24 +1,28 @@
+
 class PhoneUsage {
-  
+
   // info about each apps session
   String date;
   String app;
   String category;
   int duration;
   String timeOfDay;
-  
-  // creating a new object
-  PhoneUsage(String date, String app, String category, int duration, String timeOfDay) {
+
+  // develop a new phone usage object
+  PhoneUsage(String date, String app, String category,
+             int duration, String timeOfDay) {
+
     this.date = date;
     this.app = app;
     this.category = category;
-    this.duration = duration; 
+    this.duration = duration;
     this.timeOfDay = timeOfDay;
   }
-  
-  // display app sessions as a circle 
+
+  // display a session using category shape and duration
   void display(float x, float y, color dotColour) {
-    float circleSize = map(
+
+    float shapeSize = map(
       constrain(duration, 1, 128),
       1, 128,
       12, 40
@@ -26,7 +30,7 @@ class PhoneUsage {
 
     fill(dotColour);
     noStroke();
-    ellipse(x, y, circleSize, circleSize);
-  }
 
+    drawCategoryShape(x, y, shapeSize, category);
+  }
 }
