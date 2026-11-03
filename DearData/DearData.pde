@@ -65,10 +65,10 @@ void draw() {
   textAlign(LEFT, CENTER);
   textSize(15);
 
-  text("MORNING (" + countByTime("Morning") + ")", 40, 220);
-  text("AFTERNOON (" + countByTime("Afternoon") + ")", 40, 370);
-  text("EVENING (" + countByTime("Evening") + ")", 40, 520);
-  text("NIGHT (" + countByTime("Night") + ")", 40, 670);
+  text("MORNING (" + countByTime("Morning") + ")", 40, 190);
+  text("AFTERNOON (" + countByTime("Afternoon") + ")", 40, 310);
+  text("EVENING (" + countByTime("Evening") + ")", 40, 430);
+  text("NIGHT (" + countByTime("Night") + ")", 40, 550);
 
   textAlign(CENTER);
 
@@ -132,7 +132,7 @@ void draw() {
     }
 
     // position shapes within each time section
-    float baseY = 220 + row * 150;
+    float baseY = 190 + row * 120;
 
     float verticalSpacing = 42;
 
@@ -316,6 +316,40 @@ void drawCategoryShape(float x, float y,
 
 // draw the category legend
 void drawLegend() {
+
+  // display duration guide
+  fill(50);
+  textAlign(LEFT, CENTER);
+  textSize(12);
+  text("SESSION DURATION", 100, 720);
+
+  // example durations in minutes
+  int[] durations = {10, 60, 120};
+
+  float[] positions = {370, 510, 660};
+
+  for (int i = 0; i < durations.length; i++) {
+
+    // calculate shape size using the same formula
+    // as the PhoneUsage display method
+    float shapeSize = map(
+      constrain(durations[i], 1, 128),
+      1, 128,
+      12, 40
+    );
+
+    fill(230, 120, 140);
+    noStroke();
+
+    // draw example circles
+    ellipse(positions[i], 720, shapeSize, shapeSize);
+
+    // display duration label
+    fill(50);
+    textAlign(CENTER);
+    text(durations[i] + " min",
+         positions[i], 695);
+  }
 
   String[] categories = {
     "Social Media",
