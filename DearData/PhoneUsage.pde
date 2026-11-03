@@ -33,4 +33,18 @@ class PhoneUsage {
 
     drawCategoryShape(x, y, shapeSize, category);
   }
+  
+// Check whether the mouse is hovering over this observation
+boolean isMouseOver(float x, float y) {
+
+  float shapeSize = map(
+    constrain(duration, 1, 128),
+    1, 128,
+    12, 40
+  );
+
+  float distance = dist(mouseX, mouseY, x, y);
+
+  return distance <= shapeSize / 2 + 5;
+  }
 }

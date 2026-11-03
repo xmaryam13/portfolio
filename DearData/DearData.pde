@@ -40,6 +40,7 @@ void setup() {
 }
 
 
+
 void draw() {
 
   background(250, 247, 240);
@@ -54,13 +55,13 @@ void draw() {
   fill(100);
   text("A visual record of my phone usage", width / 2, 75);
 
-  // display total number of observations
+  // Display total number of observations
   textSize(16);
   fill(40);
   text("Total observations: " + observations.size(),
        width / 2, 115);
 
-  // time of day labels
+  // Time of day labels
   fill(50);
   textAlign(LEFT, CENTER);
   textSize(15);
@@ -72,7 +73,7 @@ void draw() {
 
   textAlign(CENTER);
 
-  // count observations in each time-of-day section
+  // Count observations in each time-of-day section
   int[] rowCounts = {
     countByTime("Morning"),
     countByTime("Afternoon"),
@@ -80,42 +81,44 @@ void draw() {
     countByTime("Night")
   };
 
-  // track the position of each observation
+  // Track the position of each observation
   int[] positions = {0, 0, 0, 0};
 
-  // maximum number of shapes on each line
+  // Maximum number of shapes on each line
   int columns = 14;
 
-  // display every phone usage object
+  // Store the observation currently under the mouse
+  PhoneUsage hoveredUsage = null;
+
+  // Display every phone usage object
   for (int i = 0; i < observations.size(); i++) {
 
     PhoneUsage usage = observations.get(i);
 
     int row = timeRow(usage.timeOfDay);
 
-    // skip observations with an unrecognised time
+    // Skip observations with an unrecognised time
     if (row == -1) {
       continue;
     }
 
-    // calculate position within the section
+    // Calculate position within the section
     int position = positions[row];
-
     int rowCount = rowCounts[row];
 
     int subRow = position / columns;
     int column = position % columns;
 
-    // calculate how many lines are needed
+    // Calculate how many lines are needed
     int numberOfLines = (rowCount + columns - 1) / columns;
 
-    // calculate the number of shapes on this line
+    // Calculate the number of shapes on this line
     int shapesOnLine = min(
       columns,
       rowCount - subRow * columns
     );
 
-    // distribute shapes horizontally
+    // Distribute shapes horizontally
     float x;
 
     if (shapesOnLine == 1) {
@@ -131,16 +134,15 @@ void draw() {
       );
     }
 
-    // position shapes within each time section
+    // Position shapes within each time section
     float baseY = 190 + row * 120;
-
     float verticalSpacing = 42;
 
     float y = baseY
-             + (subRow - (numberOfLines - 1) / 2.0)
-             * verticalSpacing;
+      + (subRow - (numberOfLines - 1) / 2.0)
+      * verticalSpacing;
 
-    // add subtle organic variation using noise
+    // Add subtle organic variation using noise
     float variation = map(
       noise(i * 0.35),
       0,
@@ -153,17 +155,26 @@ void draw() {
 
     positions[row]++;
 
-    // get the category colour
+    // Get the category colour
     color dotColour = categoryColour(usage.category);
 
-    // display the observation
+    // Display the observation
     usage.display(x, y, dotColour);
+
+    // Check whether the mouse is hovering over it
+    if (usage.isMouseOver(x, y)) {
+      hoveredUsage = usage;
+    }
   }
 
-  // display the category legend
+  // Display the category legend once
   drawLegend();
-}
 
+  // Display information about the hovered observation
+  if (hoveredUsage != null) {
+    drawTooltip(hoveredUsage);
+  }
+}
 
 // find the row for each time of day
 int timeRow(String time) {
@@ -376,4 +387,57 @@ void drawLegend() {
     textSize(11);
     text(categories[i], x + 12, 764);
   }
+}
+
+
+// Display information about the selected observation
+void drawTooltip(PhoneUsage usage) {
+
+  float boxWidth = 230;
+  float boxHeight = 125;
+
+  // Keep the information panel inside the window
+  float tooltipX = constrain(
+    mouseX + 15, 10, width - boxWidth - 10
+  );
+
+  float tooltipY = constrain(
+    mouseY + 15, 10, height - boxHeight - 10
+  );
+
+  // Draw the information panel
+  rectMode(CORNER);
+
+  fill(255, 252, 246);
+  stroke(categoryColour(usage.category));
+  strokeWeight(2);
+
+  rect(tooltipX, tooltipY, boxWidth, boxHeight, 8);
+
+  // Display the app name
+  fill(40);
+  textAlign(LEFT, TOP);
+  textSize(15);
+  text(usage.app, tooltipX + 12, tooltipY + 10);
+
+  // Display the observation details
+  textSize(12);
+  fill(80);
+
+  text("Category: " + usage.category,
+       tooltipX + 12, tooltipY + 35);
+
+  text("Duration: " + usage.duration + " minutes",
+       tooltipX + 12, tooltipY + 55);
+
+  text("Time: " + usage.timeOfDay,
+       tooltipX + 12, tooltipY + 75);
+
+  text("Date: " + usage.date,
+       tooltipX + 12, tooltipY + 95);
+
+  // Reset drawing settings
+  noStroke();
+  rectMode(CORNER);
+  textAlign(CENTER);
 }
