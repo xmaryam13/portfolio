@@ -87,7 +87,7 @@ void draw() {
     
     int row = timeRow(usage.timeOfDay);
 
-    float x = 200 + positions[row] * 75;
+    float x = 200 + positions[row] * 60;
     float y = 220 + row * 150;
 
     positions[row]++;
