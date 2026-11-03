@@ -65,10 +65,10 @@ void draw() {
   textAlign(LEFT, CENTER);
   textSize(15);
 
-  text("MORNING", 40, 220);
-  text("AFTERNOON", 40, 370);
-  text("EVENING", 40, 520);
-  text("NIGHT", 40, 670);
+  text("MORNING (" + countByTime("Morning") + ")", 40, 220);
+  text("AFTERNOON (" + countByTime("Afternoon") + ")", 40, 370);
+  text("EVENING (" + countByTime("Evening") + ")", 40, 520);
+  text("NIGHT (" + countByTime("Night") + ")", 40, 670);
 
   textAlign(CENTER);
 
@@ -120,7 +120,21 @@ int timeRow(String time) {
   return 0;
 }
 
+int countByTime(String time) {
 
+  int count = 0;
+
+  for (int i = 0; i < observations.size(); i++) {
+
+    PhoneUsage usage = observations.get(i);
+
+    if (time.equals(usage.timeOfDay)) {
+      count++;
+    }
+  }
+
+  return count;
+}
 // Assign a colour to each app category
 color categoryColour(String category) {
   
