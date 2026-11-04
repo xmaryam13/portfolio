@@ -45,7 +45,7 @@ void draw() {
 
   background(250, 247, 240);
 
-  // Main heading
+  // main heading
   fill(40);
   textAlign(CENTER);
   textSize(28);
@@ -55,13 +55,21 @@ void draw() {
   fill(100);
   text("A visual record of my phone usage", width / 2, 75);
 
-  // Display total number of observations
+  // display total number of observations
   textSize(16);
   fill(40);
   text("Total observations: " + observations.size(),
        width / 2, 115);
+       
+  // display the most-used app category
+  textSize(13);
+  fill(100);
 
-  // Time of day labels
+  text("Most used category: " + mostUsedCategory()
+       + " (" + countByCategory(mostUsedCategory())
+       + " sessions)", width / 2, 150);
+
+  // time of day labels
   fill(50);
   textAlign(LEFT, CENTER);
   textSize(15);
@@ -73,7 +81,7 @@ void draw() {
 
   textAlign(CENTER);
 
-  // Count observations in each time-of-day section
+  // count observations in each time of day section
   int[] rowCounts = {
     countByTime("Morning"),
     countByTime("Afternoon"),
@@ -81,44 +89,44 @@ void draw() {
     countByTime("Night")
   };
 
-  // Track the position of each observation
+  // track position of each observation
   int[] positions = {0, 0, 0, 0};
 
-  // Maximum number of shapes on each line
+  // maximum number of shapes on each line
   int columns = 14;
 
-  // Store the observation currently under the mouse
+  // store observation currently under the mouse
   PhoneUsage hoveredUsage = null;
 
-  // Display every phone usage object
+  // display every phone usage object
   for (int i = 0; i < observations.size(); i++) {
 
     PhoneUsage usage = observations.get(i);
 
     int row = timeRow(usage.timeOfDay);
 
-    // Skip observations with an unrecognised time
+    // skip observations with an unrecognised time
     if (row == -1) {
       continue;
     }
 
-    // Calculate position within the section
+    // calculate position within the section
     int position = positions[row];
     int rowCount = rowCounts[row];
 
     int subRow = position / columns;
     int column = position % columns;
 
-    // Calculate how many lines are needed
+    // calculate how many lines are needed
     int numberOfLines = (rowCount + columns - 1) / columns;
 
-    // Calculate the number of shapes on this line
+    // calculate the number of shapes on this line
     int shapesOnLine = min(
       columns,
       rowCount - subRow * columns
     );
 
-    // Distribute shapes horizontally
+    // distribute shapes horizontally
     float x;
 
     if (shapesOnLine == 1) {
@@ -134,7 +142,7 @@ void draw() {
       );
     }
 
-    // Position shapes within each time section
+    // position shapes within each time section
     float baseY = 190 + row * 120;
     float verticalSpacing = 42;
 
@@ -142,7 +150,7 @@ void draw() {
       + (subRow - (numberOfLines - 1) / 2.0)
       * verticalSpacing;
 
-    // Add subtle organic variation using noise
+    // add subtle organic variation using noise
     float variation = map(
       noise(i * 0.35),
       0,
@@ -155,22 +163,22 @@ void draw() {
 
     positions[row]++;
 
-    // Get the category colour
+    // get the category colour
     color dotColour = categoryColour(usage.category);
 
-    // Display the observation
+    // display the observation
     usage.display(x, y, dotColour);
 
-    // Check whether the mouse is hovering over it
+    // check whether the mouse is hovering over it
     if (usage.isMouseOver(x, y)) {
       hoveredUsage = usage;
     }
   }
 
-  // Display the category legend once
+  // display the category legend once
   drawLegend();
 
-  // Display information about the hovered observation
+  // display information about the hovered observation
   if (hoveredUsage != null) {
     drawTooltip(hoveredUsage);
   }
@@ -217,6 +225,51 @@ int countByTime(String time) {
   return count;
 }
 
+
+// Count the number of observations in each category
+int countByCategory(String category) {
+
+  int count = 0;
+
+  for (int i = 0; i < observations.size(); i++) {
+
+    PhoneUsage usage = observations.get(i);
+
+    if (category.equals(usage.category)) {
+      count++;
+    }
+  }
+
+  return count;
+}
+
+
+// Find the category with the most observations
+String mostUsedCategory() {
+
+  String[] categories = {
+    "Social Media",
+    "Communication",
+    "Entertainment",
+    "Music",
+    "Education"
+  };
+
+  String mostUsed = categories[0];
+  int highestCount = 0;
+
+  for (int i = 0; i < categories.length; i++) {
+
+    int count = countByCategory(categories[i]);
+
+    if (count > highestCount) {
+      highestCount = count;
+      mostUsed = categories[i];
+    }
+  }
+
+  return mostUsed;
+}
 
 // assign colour to each app category
 color categoryColour(String category) {
@@ -385,18 +438,18 @@ void drawLegend() {
     fill(50);
     textAlign(LEFT);
     textSize(11);
-    text(categories[i], x + 12, 764);
+    text(categories[i] + " (" + countByCategory(categories[i]) + ")", x + 12,764);  
   }
 }
 
 
-// Display information about the selected observation
+// display information about the selected observation
 void drawTooltip(PhoneUsage usage) {
 
   float boxWidth = 230;
   float boxHeight = 125;
 
-  // Keep the information panel inside the window
+  // keep the information panel inside the window
   float tooltipX = constrain(
     mouseX + 15, 10, width - boxWidth - 10
   );
@@ -405,7 +458,7 @@ void drawTooltip(PhoneUsage usage) {
     mouseY + 15, 10, height - boxHeight - 10
   );
 
-  // Draw the information panel
+  // draw the information panel
   rectMode(CORNER);
 
   fill(255, 252, 246);
@@ -414,13 +467,13 @@ void drawTooltip(PhoneUsage usage) {
 
   rect(tooltipX, tooltipY, boxWidth, boxHeight, 8);
 
-  // Display the app name
+  // display the app name
   fill(40);
   textAlign(LEFT, TOP);
   textSize(15);
   text(usage.app, tooltipX + 12, tooltipY + 10);
 
-  // Display the observation details
+  // display the observation details
   textSize(12);
   fill(80);
 
