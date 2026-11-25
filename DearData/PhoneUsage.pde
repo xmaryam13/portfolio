@@ -23,8 +23,8 @@ class PhoneUsage {
   void display(float x, float y, color dotColour) {
 
     float shapeSize = map(
-      constrain(duration, 1, 128),
-      1, 128,
+      constrain(duration, 1, 180),
+      1, 180,
       12, 40
     );
 
@@ -38,8 +38,8 @@ class PhoneUsage {
 boolean isMouseOver(float x, float y) {
 
   float shapeSize = map(
-    constrain(duration, 1, 128),
-    1, 128,
+    constrain(duration, 1, 180),
+    1, 180,
     12, 40
   );
 
