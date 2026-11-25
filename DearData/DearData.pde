@@ -397,8 +397,8 @@ void drawLegend() {
     // calculate shape size using the same formula
     // as the PhoneUsage display method
     float shapeSize = map(
-      constrain(durations[i], 1, 128),
-      1, 128,
+      constrain(durations[i], 1, 180),
+      1, 180,
       12, 40
     );
 
