@@ -149,17 +149,28 @@ void draw() {
     float y = baseY
       + (subRow - (numberOfLines - 1) / 2.0)
       * verticalSpacing;
-
-    // add subtle organic variation using noise
-    float variation = map(
-      noise(i * 0.35),
+    
+    // vary horizontal position slightly
+    float horizontalVariation = map(
+    noise(i * 0.35, 100),
+      0,
+      1,
+      -5,
+      5
+    );
+    
+    x += horizontalVeriation
+    
+    // vary vertival position slightly
+    float verticalVariation = map(
+      noise(i * 0.35,0),
       0,
       1,
       -12,
       12
-    );
-
-    y += variation;
+     );
+     
+     y += verticalVariation
 
     positions[row]++;
 
