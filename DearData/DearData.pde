@@ -26,6 +26,22 @@ void setup() {
     String category = row.getString("category");
     int duration = row.getInt("duration");
     String timeOfDay = row.getString("timeOfDay");
+    
+    // check for unrecognised time of day
+    if (timeRow(timeOfDay) == -1) {
+      
+      println("Invalid time of day found.");
+      println("App: " + app);
+      println("Date: " + date);
+      println("Time value: [" + timeOfDay + "]");
+    }
+    
+    // check for unrecognised category 
+    if (categoryColour(category) == color(150)) {
+      println("Invalid Category: {" + category + "]");
+      println("App: " + app + " | Date: " + date);
+    }
+      
 
     // create PhoneUsage object
     PhoneUsage usage = new PhoneUsage(
