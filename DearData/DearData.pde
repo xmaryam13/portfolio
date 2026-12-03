@@ -68,6 +68,9 @@ void draw() {
   text("Most used category: " + mostUsedCategory()
        + " (" + countByCategory(mostUsedCategory())
        + " sessions)", width / 2, 150);
+  text("Highest total usage: " + mostUsedApp(),
+       width / 2,
+       170);
 
   // time of day labels
   fill(50);
@@ -143,7 +146,7 @@ void draw() {
     }
 
     // position shapes within each time section
-    float baseY = 190 + row * 120;
+    float baseY = 220 + row * 120;
     float verticalSpacing = 42;
 
     float y = baseY
@@ -159,7 +162,7 @@ void draw() {
       5
     );
     
-    x += horizontalVeriation
+    x += horizontalVariation;
     
     // vary vertival position slightly
     float verticalVariation = map(
@@ -170,7 +173,7 @@ void draw() {
       12
      );
      
-     y += verticalVariation
+     y += verticalVariation;
 
     positions[row]++;
 
@@ -254,6 +257,60 @@ int countByCategory(String category) {
   return count;
 }
 
+// calculate average session duration for a category
+int averageDurationByCategory(String category) {
+  
+  int totalDuration = 0;
+  
+  int count = 0;
+  
+  for (int i = 0; i < observations.size(); i++) {
+    
+    PhoneUsage usage = observations.get(i);
+    
+    if (category.equals(usage.category)) {
+      
+      totalDuration += usage.duration;
+      count++;
+    }
+  }
+  
+  // avoid division by 0
+  if (count == 0) {
+    return 0;
+  }
+  
+  return totalDuration / count;
+}
+
+// find the app with highest total usage duration 
+String mostUsedApp() {
+  String mostUsed = "";
+  int highestDuration = 0;
+  
+  for (int i = 0; i < observations.size(); i++) {
+    PhoneUsage usage = observations.get(i);
+    
+    int totalDuration = 0;
+    
+    // calculate total duration for that sepecif app
+    for (int j = 0; j < observations.size(); j++) {
+      
+      PhoneUsage otherUsage = observations.get(j);
+      
+      if (usage.app.equals(otherUsage.app)) {
+        totalDuration += otherUsage.duration;
+      }
+    }
+    
+    if (totalDuration > highestDuration) {
+      highestDuration = totalDuration;
+      mostUsed = usage.app;
+    }
+  }
+  
+  return mostUsed;
+}
 
 // Find the category with the most observations
 String mostUsedCategory() {
@@ -449,7 +506,8 @@ void drawLegend() {
     fill(50);
     textAlign(LEFT);
     textSize(11);
-    text(categories[i] + " (" + countByCategory(categories[i]) + ")", x + 12,764);  
+    text(categories[i] + " (" + countByCategory(categories[i]) + ") | avg " +
+    averageDurationByCategory(categories[i]) + "m)", x + 12,764);  
   }
 }
 
