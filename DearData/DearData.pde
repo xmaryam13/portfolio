@@ -17,7 +17,7 @@ void setup() {
     println("ERROR: Could not find observations.csv");
     exit();
   }
-
+  
   // read every row in the csv file
   for (TableRow row : data.rows()) {
 
@@ -51,11 +51,19 @@ void setup() {
     // add the object to list
     observations.add(usage);
   }
+  
+  ArrayList<String> dates = getUniqueDates();
 
+  for (int i = 0; i < dates.size(); i++) {
+    String date = dates.get(i);
+    
+    int total = totalDurationByDate(date);
+    
+    println(date + ": " + total + " minutes");
+}
+  
   println("Total observations: " + observations.size());
 }
-
-
 
 void draw() {
 
@@ -297,6 +305,36 @@ int averageDurationByCategory(String category) {
   }
   
   return totalDuration / count;
+}
+
+// calculate total phone usage for a specific date
+int totalDurationByDate(String date) {
+  
+  int totalDuration = 0;
+  
+  for (int i = 0; i < observations.size(); i++) {
+    
+    PhoneUsage usage = observations.get(i);
+    if (date.equals(usage.date)) {
+      
+      totalDuration += usage.duration;
+    }
+  }
+  
+  return totalDuration;
+}
+
+ArrayList<String> getUniqueDates() {
+  ArrayList<String> dates = new ArrayList<String>();
+  
+  for (int i = 0; i < observations.size(); i++) {
+    String date = observations.get(i).date;
+    
+    if (!dates.contains(date)) {
+      dates.add(date);
+    }
+  }
+  return dates;
 }
 
 // find the app with highest total usage duration 
