@@ -1,6 +1,9 @@
 
 ArrayList<PhoneUsage> observations;
 
+String highestDate;
+int highestDailyUsage;
+
 
 void setup() {
 
@@ -52,15 +55,14 @@ void setup() {
     observations.add(usage);
   }
   
-  ArrayList<String> dates = getUniqueDates();
+  highestDate = highestUsageDate();
 
-  for (int i = 0; i < dates.size(); i++) {
-    String date = dates.get(i);
-    
-    int total = totalDurationByDate(date);
-    
-    println(date + ": " + total + " minutes");
-}
+  highestDailyUsage = totalDurationByDate(highestDate);
+
+  println("Highest usage date: " + highestDate);
+
+  println("Highest daily usage: "
+    + highestDailyUsage + " minutes");
   
   println("Total observations: " + observations.size());
 }
@@ -95,16 +97,21 @@ void draw() {
   text("Highest total usage: " + mostUsedApp(),
        width / 2,
        170);
+       
+  text("Highest daily usage: " + highestDate
+       + " (" + highestDailyUsage + " minutes)",
+       width / 2,
+       190);
 
   // time of day labels
   fill(50);
   textAlign(LEFT, CENTER);
   textSize(15);
 
-  text("MORNING (" + countByTime("Morning") + ")", 40, 190);
-  text("AFTERNOON (" + countByTime("Afternoon") + ")", 40, 310);
-  text("EVENING (" + countByTime("Evening") + ")", 40, 430);
-  text("NIGHT (" + countByTime("Night") + ")", 40, 550);
+  text("MORNING (" + countByTime("Morning") + ")", 40, 235);
+  text("AFTERNOON (" + countByTime("Afternoon") + ")", 40, 355);
+  text("EVENING (" + countByTime("Evening") + ")", 40, 475);
+  text("NIGHT (" + countByTime("Night") + ")", 40, 595);
 
   textAlign(CENTER);
 
@@ -170,7 +177,7 @@ void draw() {
     }
 
     // position shapes within each time section
-    float baseY = 220 + row * 120;
+    float baseY = 265 + row * 120;
     float verticalSpacing = 42;
 
     float y = baseY
@@ -335,6 +342,27 @@ ArrayList<String> getUniqueDates() {
     }
   }
   return dates;
+}
+
+// find the date with the highest total phone usage
+String highestUsageDate() {
+  ArrayList<String> dates = getUniqueDates();
+  
+  String highestDate = "";
+  int highestDuration = -1;
+  
+  for (int i = 0; i < dates.size(); i++) {
+    
+    String date = dates.get(i);
+    int totalDuration = totalDurationByDate(date);
+    
+    if (totalDuration > highestDuration) {
+      
+      highestDuration = totalDuration;
+      highestDate = date;
+    }
+  }
+  return highestDate;
 }
 
 // find the app with highest total usage duration 
