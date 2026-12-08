@@ -4,6 +4,20 @@ ArrayList<PhoneUsage> observations;
 String highestDate;
 int highestDailyUsage;
 
+String mostUsedCategoryName;
+int mostUsedCategoryCount;
+String mostUsedAppName;
+
+int[] timeCounts;
+
+String[] categories = {
+  "Social Media",
+  "Communication",
+  "Entertainment",
+  "Music",
+  "Education"
+};
+
 
 void setup() {
 
@@ -40,8 +54,8 @@ void setup() {
     }
     
     // check for unrecognised category 
-    if (categoryColour(category) == color(150)) {
-      println("Invalid Category: {" + category + "]");
+    if (!isValidCategory(category)) {
+      println("Invalid Category: [" + category + "]");
       println("App: " + app + " | Date: " + date);
     }
       
@@ -58,7 +72,19 @@ void setup() {
   highestDate = highestUsageDate();
 
   highestDailyUsage = totalDurationByDate(highestDate);
-
+  
+  mostUsedCategoryName = mostUsedCategory();
+  mostUsedCategoryCount = countByCategory(mostUsedCategoryName);
+  mostUsedAppName = mostUsedApp();
+  
+  // calculate observations for each time of day
+  timeCounts = new int[] {
+    countByTime("Morning"),
+    countByTime("Afternoon"),
+    countByTime("Evening"),
+    countByTime("Night")
+  };
+  
   println("Highest usage date: " + highestDate);
 
   println("Highest daily usage: "
@@ -91,10 +117,10 @@ void draw() {
   textSize(13);
   fill(100);
 
-  text("Most used category: " + mostUsedCategory()
-       + " (" + countByCategory(mostUsedCategory())
+  text("Most used category: " + mostUsedCategoryName
+       + " (" + mostUsedCategoryCount
        + " sessions)", width / 2, 150);
-  text("Highest total usage: " + mostUsedApp(),
+  text("Highest total usage: " + mostUsedAppName,
        width / 2,
        170);
        
@@ -108,20 +134,12 @@ void draw() {
   textAlign(LEFT, CENTER);
   textSize(15);
 
-  text("MORNING (" + countByTime("Morning") + ")", 40, 235);
-  text("AFTERNOON (" + countByTime("Afternoon") + ")", 40, 355);
-  text("EVENING (" + countByTime("Evening") + ")", 40, 475);
-  text("NIGHT (" + countByTime("Night") + ")", 40, 595);
+  text("MORNING (" + timeCounts[0] + ")", 40, 235);
+  text("AFTERNOON (" + timeCounts[1] + ")", 40, 355);
+  text("EVENING (" + timeCounts[2] + ")", 40, 475);
+  text("NIGHT (" + timeCounts[3] + ")", 40, 595);
 
   textAlign(CENTER);
-
-  // count observations in each time of day section
-  int[] rowCounts = {
-    countByTime("Morning"),
-    countByTime("Afternoon"),
-    countByTime("Evening"),
-    countByTime("Night")
-  };
 
   // track position of each observation
   int[] positions = {0, 0, 0, 0};
@@ -146,7 +164,7 @@ void draw() {
 
     // calculate position within the section
     int position = positions[row];
-    int rowCount = rowCounts[row];
+    int rowCount = timeCounts[row];
 
     int subRow = position / columns;
     int column = position % columns;
@@ -252,6 +270,16 @@ int timeRow(String time) {
   return -1;
 }
 
+//check if category is recognised
+boolean isValidCategory(String category) {
+  for (int i = 0; i < categories.length; i++) {
+    if (categories[i].equals(category)) {
+      return true;
+    }
+  }
+  return false;
+}
+     
 
 // count the number of observations for a time of day
 int countByTime(String time) {
@@ -396,14 +424,6 @@ String mostUsedApp() {
 
 // Find the category with the most observations
 String mostUsedCategory() {
-
-  String[] categories = {
-    "Social Media",
-    "Communication",
-    "Entertainment",
-    "Music",
-    "Education"
-  };
 
   String mostUsed = categories[0];
   int highestCount = 0;
@@ -565,14 +585,6 @@ void drawLegend() {
          positions[i], 695);
   }
 
-  String[] categories = {
-    "Social Media",
-    "Communication",
-    "Entertainment",
-    "Music",
-    "Education"
-  };
-
   float startX = 100;
 
   for (int i = 0; i < categories.length; i++) {
@@ -589,7 +601,7 @@ void drawLegend() {
     textAlign(LEFT);
     textSize(11);
     text(categories[i] + " (" + countByCategory(categories[i]) + ") | avg " +
-    averageDurationByCategory(categories[i]) + "m)", x + 12,764);  
+    averageDurationByCategory(categories[i]) + "m", x + 12,764);  
   }
 }
 
