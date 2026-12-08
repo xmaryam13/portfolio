@@ -413,27 +413,25 @@ String mostUsedApp() {
   String mostUsed = "";
   int highestDuration = 0;
   
+  // keep track of app that have already been checked
+  ArrayList<String> checkedApps = new ArrayList<String>();
+  
   for (int i = 0; i < observations.size(); i++) {
     PhoneUsage usage = observations.get(i);
-    
-    int totalDuration = 0;
-    
-    // calculate total duration for that sepecif app
-    for (int j = 0; j < observations.size(); j++) {
+        
+    // only calculate each app once
+    if (!checkedApps.contains(usage.app)) {
       
-      PhoneUsage otherUsage = observations.get(j);
+      checkedApps.add(usage.app);
       
-      if (usage.app.equals(otherUsage.app)) {
-        totalDuration += otherUsage.duration;
+      int totalDuration = totalDurationByApp(usage.app);
+      
+      if (totalDuration > highestDuration) {
+        highestDuration = totalDuration;
+        mostUsed = usage.app;
       }
     }
-    
-    if (totalDuration > highestDuration) {
-      highestDuration = totalDuration;
-      mostUsed = usage.app;
-    }
   }
-  
   return mostUsed;
 }
 
