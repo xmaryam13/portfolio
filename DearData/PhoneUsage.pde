@@ -18,15 +18,22 @@ class PhoneUsage {
     this.duration = duration;
     this.timeOfDay = timeOfDay;
   }
+  
+  // calculate the visual size based on the duration of the session
+  float getShapeSize() {
+    
+    float shapeSize = map(
+      constrain(duration,1,180),
+      1,180,
+      12,40);
+     
+    return shapeSize;
+  }
 
   // display a session using category shape and duration
   void display(float x, float y, color dotColour) {
 
-    float shapeSize = map(
-      constrain(duration, 1, 180),
-      1, 180,
-      12, 40
-    );
+    float shapeSize = getShapeSize();
 
     fill(dotColour);
     noStroke();
@@ -37,11 +44,7 @@ class PhoneUsage {
 // Check whether the mouse is hovering over this observation
 boolean isMouseOver(float x, float y) {
 
-  float shapeSize = map(
-    constrain(duration, 1, 180),
-    1, 180,
-    12, 40
-  );
+  float shapeSize = getShapeSize();
 
   float distance = dist(mouseX, mouseY, x, y);
 
