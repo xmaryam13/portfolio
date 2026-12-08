@@ -317,7 +317,7 @@ int countByCategory(String category) {
 }
 
 // calculate average session duration for a category
-int averageDurationByCategory(String category) {
+float averageDurationByCategory(String category) {
   
   int totalDuration = 0;
   
@@ -339,7 +339,7 @@ int averageDurationByCategory(String category) {
     return 0;
   }
   
-  return totalDuration / count;
+  return (float) totalDuration / count;
 }
 
 // calculate total phone usage for a specific date
