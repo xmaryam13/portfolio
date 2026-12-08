@@ -372,6 +372,21 @@ ArrayList<String> getUniqueDates() {
   return dates;
 }
 
+// calculate total usage for a specifc app
+int totalDurationByApp(String app) {
+  int totalDuration = 0; 
+  
+  for (int i = 0; i < observations.size(); i++) {
+    PhoneUsage usage = observations.get(i);
+    
+    if (app.equals(usage.app)) {
+      totalDuration += usage.duration;
+    }
+  }
+  
+  return totalDuration;
+}
+
 // find the date with the highest total phone usage
 String highestUsageDate() {
   ArrayList<String> dates = getUniqueDates();
@@ -601,7 +616,7 @@ void drawLegend() {
     textAlign(LEFT);
     textSize(11);
     text(categories[i] + " (" + countByCategory(categories[i]) + ") | avg " +
-    averageDurationByCategory(categories[i]) + "m", x + 12,764);  
+    nf(averageDurationByCategory(categories[i]),0,1) + "m", x + 12,764);  
   }
 }
 
